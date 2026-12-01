@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fc" />
+    <meta name="description" content="VaultMirror browser lab for synthetic cybersecurity telemetry, model comparison, and digital twin scenarios." />
+    <title>VaultMirror | Cyber Risk Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#overview" aria-label="VaultMirror overview">
+          <span class="brand-mark">V<span>M</span></span>
+          <span><strong>VaultMirror</strong><small>CYBER RISK LAB</small></span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link active" data-view="overview"><span class="nav-icon">◫</span>Overview</button>
+          <button class="nav-link" data-view="data"><span class="nav-icon">▤</span>Data collection</button>
+          <button class="nav-link" data-view="preprocess"><span class="nav-icon">⠿</span>Pre-processing</button>
+          <button class="nav-link" data-view="features"><span class="nav-icon">⌁</span>Feature analysis</button>
+          <button class="nav-link" data-view="models"><span class="nav-icon">◉</span>Classification</button>
+          <button class="nav-link" data-view="twin"><span class="nav-icon">◇</span>Twin simulation</button>
+          <button class="nav-link" data-view="prediction"><span class="nav-icon">⌁</span>Live prediction</button>
+          <button class="nav-link" data-view="report"><span class="nav-icon">▧</span>Reports</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="local-note"><span class="live-dot"></span><div><b>Runs in your browser</b><small>Data stays on this device</small></div></div>
+          <a class="source-link" href="https://github.com/Hariprasath1203/VaultMirror" target="_blank" rel="noreferrer">View project source <span>↗</span></a>
+        </div>
+      </aside>
+
+      <main class="main-area">
+        <header class="topbar">
+          <div class="breadcrumb">VaultMirror <span>/</span> <b id="crumb-current">Overview</b></div>
+          <div class="top-actions">
+            <span class="data-badge"><span class="live-dot"></span> Synthetic sample data</span>
+            <button class="button button-primary" id="run-button"><span>▶</span> Run pipeline</button>
+          </div>
+        </header>
+
+        <section class="content">
+          <div class="view active" id="view-overview">
+            <div class="page-heading">
+              <div><div class="eyebrow">CYBER RESILIENCE WORKSPACE</div><h1>Good analysis starts with good signals.</h1><p>Explore synthetic security telemetry, compare models, and simulate response scenarios.</p></div>
+              <div class="dataset-control"><label for="dataset-select">ACTIVE DATASET</label><select id="dataset-select"></select><button class="text-button" id="upload-trigger">Upload a CSV ↥</button><input id="csv-upload" type="file" accept=".csv,text/csv" hidden /></div>
+            </div>
+            <div class="notice"><span class="notice-icon">i</span><div><b>Demonstration data</b><span>The bundled records are synthetic examples. Dataset names reference public schemas; they are not copies or benchmark results.</span></div></div>
+            <div class="metric-grid" id="overview-metrics"></div>
+            <div class="dashboard-grid">
+              <article class="card chart-card"><div class="card-heading"><div><span class="eyebrow">DATASET PROFILE</span><h2>Class distribution</h2></div><span class="subtle" id="class-count-note"></span></div><div id="distribution-chart" class="chart-area"></div></article>
+              <article class="card chart-card"><div class="card-heading"><div><span class="eyebrow">MODEL CHECK</span><h2>Test accuracy</h2></div><span class="subtle">Held-out synthetic sample</span></div><div id="accuracy-chart" class="chart-area"></div></article>
+            </div>
+            <div class="dashboard-grid lower-grid">
+              <article class="card"><div class="card-heading"><div><span class="eyebrow">PIPELINE</span><h2>Analysis stages</h2></div><span class="status-pill" id="pipeline-status">Ready to run</span></div><div class="stage-list" id="stage-list"></div></article>
+              <article class="card"><div class="card-heading"><div><span class="eyebrow">ABOUT THIS PROJECT</span><h2>What VaultMirror explores</h2></div></div><p class="body-copy">A local browser lab for exploring cybersecurity telemetry, comparing simple classification methods, and modeling hypothetical response scenarios for financial-system components.</p><div class="chip-row"><span class="chip">20 telemetry signals</span><span class="chip">7 label families</span><span class="chip">No server upload</span></div><p class="fine-print">Experimental demonstration only. It is not a production security monitoring or incident-response system.</p></article>
+            </div>
+          </div>
+
+          <div class="view" id="view-data"><div class="page-heading compact"><div><div class="eyebrow">STAGE 01</div><h1>Data collection</h1><p>Choose one bundled synthetic dataset or load a compatible CSV from your device.</p></div></div><div class="metric-grid" id="data-metrics"></div><div class="card table-card"><div class="card-heading"><div><span class="eyebrow">INPUT PROFILE</span><h2>Label distribution</h2></div><button class="button button-quiet" id="choose-file-button">Choose CSV</button></div><div id="class-table"></div></div><div class="card info-card"><h3>Accepted CSV format</h3><p>Include an <code>attack_label</code> column and at least one recognized feature column such as <code>packet_rate</code> or <code>failed_logins</code>. Unknown labels and columns are skipped.</p><div class="fine-print">Recognized families: Normal, DDoS, Ransomware, Phishing, Credential Stuffing, Insider Threat, API Exploit.</div></div></div>
+
+          <div class="view" id="view-preprocess"><div class="page-heading compact"><div><div class="eyebrow">STAGE 02</div><h1>Pre-processing</h1><p>Inspect duplicate handling, missing-value imputation, outlier capping, and the stratified split.</p></div></div><div class="metric-grid" id="preprocess-metrics"></div><div class="card table-card"><div class="card-heading"><div><span class="eyebrow">PREPARATION SUMMARY</span><h2>What changed before modeling</h2></div></div><div id="preprocess-table"></div></div></div>
+
+          <div class="view" id="view-features"><div class="page-heading compact"><div><div class="eyebrow">STAGE 03</div><h1>Feature analysis</h1><p>Rank signals by their class separation in the training split.</p></div></div><div class="metric-grid" id="feature-metrics"></div><div class="card chart-card"><div class="card-heading"><div><span class="eyebrow">FISHER DISCRIMINANT SCORE</span><h2>Most informative features</h2></div><span class="subtle">Higher indicates stronger separation</span></div><div class="chart-area tall" id="feature-chart"></div></div></div>
+
+          <div class="view" id="view-models"><div class="page-heading compact"><div><div class="eyebrow">STAGE 04</div><h1>Classification</h1><p>Compare five in-browser classifiers on a held-out test split.</p></div></div><div class="notice"><span class="notice-icon">i</span><div><b>Interpret carefully</b><span>Bundled data is synthetic. Accuracy here does not measure performance on real security traffic.</span></div></div><div class="card table-card"><div class="card-heading"><div><span class="eyebrow">HELD-OUT TEST SET</span><h2>Model comparison</h2></div><span class="subtle" id="model-split-note"></span></div><div id="model-table"></div></div><div class="dashboard-grid"><article class="card chart-card"><div class="card-heading"><div><span class="eyebrow">MODEL CHECK</span><h2>Accuracy by model</h2></div></div><div id="model-accuracy-chart" class="chart-area"></div></article><article class="card"><div class="card-heading"><div><span class="eyebrow">ENSEMBLE</span><h2>Class-level results</h2></div></div><div id="class-metrics"></div></article></div></div>
+
+          <div class="view" id="view-twin"><div class="page-heading compact"><div><div class="eyebrow">STAGE 05</div><h1>Twin simulation</h1><p>Explore hypothetical attack scenarios using records from the selected dataset.</p></div></div><div class="notice"><span class="notice-icon">i</span><div><b>Illustrative scenarios</b><span>Availability, response time, and estimated impact are simplified simulations, not operational forecasts or measured financial losses.</span></div></div><div class="metric-grid" id="twin-metrics"></div><div class="card table-card"><div class="card-heading"><div><span class="eyebrow">SCENARIO MATRIX</span><h2>Attack response indicators</h2></div></div><div id="scenario-table"></div></div></div>
+
+          <div class="view" id="view-prediction"><div class="page-heading compact"><div><div class="eyebrow">STAGE 06</div><h1>Live prediction</h1><p>Replay a generated 24-hour stream from the selected synthetic records.</p></div><button class="button button-quiet" id="replay-button">↻ Replay stream</button></div><div class="metric-grid" id="prediction-metrics"></div><div class="dashboard-grid"><article class="card chart-card"><div class="card-heading"><div><span class="eyebrow">24-HOUR REPLAY</span><h2>Risk over time</h2></div><span class="subtle">5-minute windows</span></div><div id="risk-chart" class="chart-area"></div></article><article class="card"><div class="card-heading"><div><span class="eyebrow">ALERT SUMMARY</span><h2>Detected classes</h2></div></div><div id="alert-table"></div></article></div></div>
+
+          <div class="view" id="view-report"><div class="page-heading compact"><div><div class="eyebrow">STAGE 07</div><h1>Reports</h1><p>Export this browser run as a standalone HTML report and a CSV model summary.</p></div><button class="button button-primary" id="export-button">Download report ↓</button></div><div class="card"><div class="report-preview" id="report-preview"></div></div><div class="fine-print report-note">The report is generated on this device from the currently selected dataset. No data is sent to a server.</div></div>
+        </section>
+        <footer class="footer"><span>VaultMirror browser edition</span><span>Prototype · client-side analysis · synthetic examples</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
