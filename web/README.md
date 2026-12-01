@@ -1,5 +1,7 @@
 # VaultMirror browser edition
 
+**Live demo:** [vaultmirror-web.vercel.app](https://vaultmirror-web.vercel.app)
+
 This static web version runs analysis in the visitor's browser. It does not send uploaded CSV data to an API. It keeps the MATLAB desktop application in the repository root and provides a browser-friendly workflow for dataset selection/upload, preparation, feature ranking, model comparison, illustrative scenarios, replay, and report export.
 
 The bundled files under `data/` are copies of the repository's synthetic examples so this folder can be deployed independently as the Vercel project root. They are not copies of the public datasets named in the filenames.

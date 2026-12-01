@@ -1,82 +1,98 @@
 # VaultMirror
 
-VaultMirror is a MATLAB desktop prototype for exploring cyber-risk analysis and digital-twin attack scenarios in financial systems. It takes labeled telemetry-style CSV data through preprocessing, feature analysis, model comparison, simulation, prediction, and report generation.
+**VaultMirror is a cybersecurity analytics prototype with a MATLAB desktop app and a browser-based demo.** It explores telemetry preprocessing, feature ranking, model comparison, and simplified attack-response scenarios using synthetic data.
 
-## Problem
+**Live demo:** [vaultmirror-web.vercel.app](https://vaultmirror-web.vercel.app) · **Source:** [GitHub repository](https://github.com/Hariprasath1203/VaultMirror)
 
-Security teams need ways to explore how attack patterns may affect system components and operational risk. VaultMirror provides an interactive, self-contained environment for experimenting with those workflows using synthetic example data or a compatible CSV supplied by the user.
+> The project is an educational prototype, not a production security monitor. Its bundled data is synthetic, and its scores are not real-world benchmarks.
 
-## Features
+## What it does
 
-- GUI workflow for data collection, preprocessing, feature extraction, classification, attack simulation, prediction, and reporting.
-- Base MATLAB implementations of softmax regression, k-nearest neighbors, Gaussian Naive Bayes, a multilayer perceptron, and a random forest, with a validation-weighted ensemble.
-- Synthetic example data generation and support for user-supplied labeled CSVs.
-- HTML report generation with embedded plots and companion CSV result files.
+### MATLAB desktop application
 
-## Technologies
+- Runs data collection, preprocessing, feature extraction, classification, digital-twin scenarios, prediction, and report generation through a MATLAB GUI.
+- Implements softmax regression, k-nearest neighbors, Gaussian Naive Bayes, a multilayer perceptron, and a random forest, plus a validation-weighted ensemble.
+- Exports an HTML report with embedded charts and four companion CSV files.
 
-- MATLAB (the source header states MATLAB R2021a/b and R2024a/b compatibility).
-- MATLAB base functions; the source states that no additional toolboxes are required.
+### Browser edition
 
-GNU Octave 8+ is also mentioned in the source header, but the GUI workflow has not been verified here under Octave.
+- Loads one of 15 bundled examples or accepts a compatible CSV upload.
+- Runs analysis in the browser: parsing, imputation, outlier capping, engineered features, Fisher ranking, five classifiers, and a validation-weighted ensemble.
+- Shows class, model, scenario, and stream-replay summaries; exports an HTML report and model-results CSV.
+- Sends no uploaded CSV to a server. The deployed site serves the app and bundled sample data as static files.
 
-## Project layout
+The browser edition is a JavaScript reimplementation of the workflow, not a MATLAB runtime; results and scenario details can differ from the desktop app.
+
+## Technology
+
+- MATLAB R2021a or newer for the desktop app (the source header also lists R2024a/b).
+- Vanilla JavaScript, HTML, and CSS for the browser edition.
+- Node.js for the browser build and test scripts. No front-end packages or MATLAB toolboxes are required according to the project source.
+- Vercel static hosting for the browser edition.
+
+## Repository layout
 
 ```text
 VaultMirror/
-├── VaultMirror_DigitalTwin.m   # GUI, pipeline, models, simulations, and reports
-├── VaultMirror_Datasets/       # 15 small synthetic example datasets
-├── Sample_Output/              # Example report and dataset summary
-├── docs/                        # Architecture notes
-├── README.md
-└── .gitignore
+├── VaultMirror_DigitalTwin.m   # MATLAB GUI and analysis pipeline
+├── VaultMirror_Datasets/       # 15 synthetic CSV examples for MATLAB
+├── Sample_Output/              # Example MATLAB report and summary
+├── docs/architecture.md        # MATLAB and browser architecture
+└── web/
+    ├── index.html              # Browser interface
+    ├── app.js                  # Client-side analysis and report export
+    ├── data/                   # Synthetic CSVs bundled for deployment
+    ├── test/                   # Node.js pipeline tests
+    └── vercel.json             # Static build/output settings
 ```
 
-The implementation is intentionally kept in one MATLAB file because its local functions share application state and the dataset folder is resolved relative to the script. See [docs/architecture.md](docs/architecture.md) for the pipeline overview.
+## Run the MATLAB app
 
-The separate browser edition in `web/` supports selecting a bundled example, uploading a compatible CSV, running client-side analysis, and exporting a report. It is a new browser implementation, not a way to run the MATLAB GUI on Vercel. See [web/README.md](web/README.md) for its local and Vercel setup.
+1. Open MATLAB and set the current folder to the repository root.
+2. Run:
 
-## Installation
+   ```matlab
+   VaultMirror_DigitalTwin
+   ```
 
-1. Install MATLAB R2021a or newer.
-2. Clone or download this repository.
-3. Open MATLAB and set the current folder to the repository root.
+3. Select **RUN COMPLETE PIPELINE** or choose a stage. Use **DOWNLOAD OUTPUT REPORT** to export the HTML report and result CSVs.
 
-No package installation step is required. The source states that no extra MATLAB toolboxes are needed.
+Input CSVs need an `attack_label` column and at least one recognized feature column. Supported names and labels are defined in `vmConst` and `vmMapLabel` in `VaultMirror_DigitalTwin.m`.
 
-## Run
+## Run the browser edition locally
 
-Run this in MATLAB:
+From the `web/` directory, start a static server (opening `index.html` directly will prevent loading the bundled CSVs):
 
-```matlab
-VaultMirror_DigitalTwin
+```sh
+python -m http.server 8000
 ```
 
-Choose **RUN COMPLETE PIPELINE** to run all stages, or select an individual stage. Use **DOWNLOAD OUTPUT REPORT** to save an HTML report and four companion CSVs. Reports created in the repository root are ignored by Git; keep examples you want to share in `Sample_Output/`.
+Open [http://localhost:8000](http://localhost:8000). The sample CSV files are served from `web/data/`; an uploaded CSV is processed locally in the browser.
 
-Input CSVs need an `attack_label` column and at least one supported feature column. The feature names and recognized labels are defined in `vmConst` and `vmMapLabel` in `VaultMirror_DigitalTwin.m`.
+## Build and validate the browser edition
 
-## Data and sample output
+From `web/`:
 
-All files in `VaultMirror_Datasets/` are synthetic records generated for this project. Their names and reference labels describe public dataset schemas; these files are not copies of the named datasets and their model scores are not benchmark results for those datasets.
-
-`Sample_Output/` contains an example HTML report and a CSV summary produced by the application. The summary shows the application's output on synthetic examples and should not be read as a claim about real-world model performance.
-
-## Validation
-
-The MATLAB entry point includes a `selftest` mode that runs the pipeline against the first available example CSV and writes an HTML report. Example:
-
-```matlab
-VaultMirror_DigitalTwin('selftest', fullfile(tempdir, 'VaultMirror_SelfTest_Report.html'))
+```sh
+npm test
+npm run build
 ```
 
-The browser edition has a Node.js test suite. From `web/`, run `npm test`; its static build can be produced with `npm run build`.
+The tests cover CSV parsing and validation, all 15 sample datasets, the analysis/model pipeline, scenario summaries, and stream replay. The build copies static assets into `web/dist/`.
 
-## Future improvements
+## Vercel deployment
 
-- Split the large application file into testable MATLAB packages while preserving the current workflow.
-- Add automated checks for input schemas, model behavior, and generated report contents.
-- Add a documented license and dataset provenance if redistribution terms are established.
+The live browser app is deployed at [vaultmirror-web.vercel.app](https://vaultmirror-web.vercel.app). The Vercel project uses `web/` as its root directory. `web/vercel.json` sets the build command and static output directory; the analysis itself runs client-side, with no API or environment variables.
+
+## Data and interpretation
+
+All CSVs in `VaultMirror_Datasets/` and `web/data/` are synthetic examples generated for this project. Their names refer to public dataset schemas; they are not copies of the named datasets. The bundled model scores are demonstrations on synthetic records, not benchmark claims. Twin-scenario impact estimates are illustrative assumptions, not measured financial losses or forecasts.
+
+## Future work
+
+- Add more automated checks for malformed, sparse, and previously unseen CSV schemas.
+- Compare the MATLAB and browser implementations on shared test fixtures.
+- Establish a project license and document data provenance if redistribution terms are selected.
 
 ## Author
 
@@ -84,4 +100,4 @@ Harip
 
 ## License
 
-No license file is included because a project license has not been established. Add one before inviting others to reuse or redistribute the project.
+No license file is included because a project license has not been established.
