@@ -32,4 +32,3 @@ The classification stage trains softmax regression, k-NN, Gaussian Naive Bayes, 
 ## Output
 
 The HTML report embeds plots as base64 data and includes summaries for each pipeline stage. Four adjacent CSVs capture recommendations, live predictions, model results, and twin simulation results. Generated reports should be saved outside the repository or deliberately selected as examples under `Sample_Output/`.
-
