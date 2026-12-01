@@ -32,3 +32,9 @@ The classification stage trains softmax regression, k-NN, Gaussian Naive Bayes, 
 ## Output
 
 The HTML report embeds plots as base64 data and includes summaries for each pipeline stage. Four adjacent CSVs capture recommendations, live predictions, model results, and twin simulation results. Generated reports should be saved outside the repository or deliberately selected as examples under `Sample_Output/`.
+
+## Browser edition
+
+`web/` contains a separate static JavaScript implementation intended for Vercel's static hosting. Its browser pipeline mirrors the workflow at a demonstration level: CSV parsing, median imputation, percentile clipping, engineered features, a stratified split, Fisher ranking, five classifiers, a validation-weighted ensemble, scenario summaries, stream replay, and report export. It uses no API or database; uploaded data remains in the browser session. The HTML interface and analysis code are in `web/index.html` and `web/app.js`, and the static build copies the app and its bundled synthetic CSVs to `web/dist/`.
+
+The browser implementation is a reimplementation and its outputs are not guaranteed to match MATLAB. It also simplifies the attack simulation and does not provide production security monitoring.

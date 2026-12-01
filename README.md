@@ -34,6 +34,8 @@ VaultMirror/
 
 The implementation is intentionally kept in one MATLAB file because its local functions share application state and the dataset folder is resolved relative to the script. See [docs/architecture.md](docs/architecture.md) for the pipeline overview.
 
+The separate browser edition in `web/` supports selecting a bundled example, uploading a compatible CSV, running client-side analysis, and exporting a report. It is a new browser implementation, not a way to run the MATLAB GUI on Vercel. See [web/README.md](web/README.md) for its local and Vercel setup.
+
 ## Installation
 
 1. Install MATLAB R2021a or newer.
@@ -67,6 +69,8 @@ The MATLAB entry point includes a `selftest` mode that runs the pipeline against
 ```matlab
 VaultMirror_DigitalTwin('selftest', fullfile(tempdir, 'VaultMirror_SelfTest_Report.html'))
 ```
+
+The browser edition has a Node.js test suite. From `web/`, run `npm test`; its static build can be produced with `npm run build`.
 
 ## Future improvements
 
