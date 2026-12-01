@@ -1,0 +1,20 @@
+# MATLAB autosaves and editor state
+*.asv
+*.m~
+*.mlx.autosave
+matlab.prj
+
+# MATLAB build and cache output
+slprj/
+codegen/
+
+# Generated VaultMirror reports and self-test output
+VaultMirror_Report_*.html
+VaultMirror_Report_*.csv
+VaultMirror_SelfTest_Report.html
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
