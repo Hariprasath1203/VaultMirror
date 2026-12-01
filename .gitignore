@@ -18,3 +18,6 @@ VaultMirror_SelfTest_Report.html
 Thumbs.db
 .vscode/
 .idea/
+web/node_modules/
+web/dist/
+.vercel/
